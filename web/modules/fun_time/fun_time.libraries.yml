@@ -1,0 +1,7 @@
+fun_time_js:
+  version: 1.x
+  js:
+    js/fun_time.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

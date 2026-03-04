@@ -1,0 +1,2 @@
+[04-Mar-2026 09:49:33 Africa/Nairobi] Uncaught PHP Exception InvalidArgumentException: "Class "\Drupal\fun_time\Form\FunTimeSettingsForm" does not exist." at C:\Apache24\htdocs\drupal10test\web\core\lib\Drupal\Core\DependencyInjection\ClassResolver.php line 37
+[04-Mar-2026 09:52:18 Africa/Nairobi] Uncaught PHP Exception InvalidArgumentException: "Class "\Drupal\fun_time\Form\FunTimeSettingsForm" does not exist." at C:\Apache24\htdocs\drupal10test\web\core\lib\Drupal\Core\DependencyInjection\ClassResolver.php line 37

@@ -1,0 +1,5 @@
+services:
+  fun_time.twig_extension:
+    class: Drupal\fun_time\Twig\FunTimeTwigExtension
+    tags:
+      - { name: twig.extension }

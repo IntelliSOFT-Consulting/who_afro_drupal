@@ -1,0 +1,10 @@
+fun_time.settings:
+  type: config_object
+  label: 'Fun Time settings'
+  mapping:
+    title:
+      type: string
+      label: 'Title'
+    admin_description:
+      type: string
+      label: 'Admin Description'

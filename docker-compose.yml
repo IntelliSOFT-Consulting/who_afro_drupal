@@ -1,0 +1,47 @@
+services:
+  db:
+    image: mariadb:11.5.2
+    environment:
+      MARIADB_DATABASE: drupal10test
+      MARIADB_USER: drupal
+      MARIADB_PASSWORD: sleekm
+      MARIADB_ROOT_PASSWORD: rootpass
+    command:
+      - --transaction-isolation=READ-COMMITTED
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_uca1400_ai_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./data/drupal10test.sql:/docker-entrypoint-initdb.d/00-drupal10test.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u$$MARIADB_USER -p$$MARIADB_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  web:
+    image: drupal:10.6.3-php8.3-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DRUPAL_DB_HOST: db
+      DRUPAL_DB_PORT: 3306
+      DRUPAL_DB_NAME: drupal10test
+      DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PASSWORD: sleekm
+    ports:
+      - "${DRUPAL_HTTP_PORT:-8081}:80"
+    volumes:
+      - ./:/var/www/html
+    command: >
+      bash -lc "a2enmod rewrite &&
+      sed -ri 's!^[[:space:]]*DocumentRoot[[:space:]]+.*!DocumentRoot /var/www/html/web!' /etc/apache2/sites-available/000-default.conf &&
+      sed -ri 's!<Directory /var/www/html[^>]*>!<Directory /var/www/html/web>!' /etc/apache2/apache2.conf &&
+      echo 'ServerName localhost' > /etc/apache2/conf-available/servername.conf &&
+      a2enconf servername &&
+      apache2-foreground"
+
+volumes:
+  db_data:

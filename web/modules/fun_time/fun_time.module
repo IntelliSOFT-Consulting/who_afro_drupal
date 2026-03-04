@@ -1,0 +1,13 @@
+<?php
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_page_attachments().
+ */
+function fun_time_page_attachments(array &$attachments) {
+  $user = \Drupal::currentUser();
+  if ($user->hasRole('limited')) {
+    $attachments['#attached']['library'][] = 'fun_time/fun_time_js';
+  }
+}

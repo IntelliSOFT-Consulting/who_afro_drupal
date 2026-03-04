@@ -1,0 +1,5 @@
+name: Fun Time
+type: module
+description: Custom module with configuration, JS, twig extension, and role-based display.
+core_version_requirement: ^9 || ^10
+package: Custom

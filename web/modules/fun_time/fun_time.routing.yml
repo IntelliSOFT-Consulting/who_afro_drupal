@@ -1,0 +1,14 @@
+fun_time.home:
+  path: '/fun-time'
+  defaults:
+    _controller: '\Drupal\fun_time\Controller\FunTimeController::home'
+    _title: 'Fun Time'
+  requirements:
+    _permission: 'access content'
+fun_time.settings:
+  path: '/admin/config/fun-time/settings'
+  defaults:
+    _form: '\Drupal\fun_time\Form\FunTimeSettingsForm'
+    _title: 'Fun Time Settings'
+  requirements:
+    _permission: 'administer site configuration'
