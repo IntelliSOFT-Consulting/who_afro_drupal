@@ -82,3 +82,50 @@ The SQL dump at `data/drupal10test.sql` is mounted into MariaDB init and is impo
   ```bash
   composer install
   ```
+
+  ## Custom Module: Fun Time
+
+  This project includes a custom Drupal module at `web/modules/fun_time`.
+
+  ### What it does
+
+  - Adds a public page at `/fun-time`.
+  - Displays a configurable title and description.
+  - Shows a login prompt message for anonymous users.
+  - Applies a custom Twig filter to the description for administrator users.
+  - Attaches JavaScript that changes the `<h1>` color every second.
+
+  ### How it works
+
+  1. **Routing** (`fun_time.routing.yml`)
+    - `/fun-time` → `FunTimeController::home`
+    - `/admin/config/fun-time/settings` → `FunTimeSettingsForm`
+
+  2. **Controller** (`src/Controller/FunTimeController.php`)
+    - Reads `fun_time.settings` config values (`title`, `admin_description`).
+    - Returns a Twig render array using theme hook `fun_time_home`.
+    - If user is anonymous, returns a login-required message instead.
+
+  3. **Template** (`templates/fun-time-home.html.twig`)
+    - Prints the configured `title`.
+    - For logged-in users with the `administrator` role, prints `description|camelcase`.
+
+  4. **Twig Extension** (`src/Twig/FunTimeTwigExtension.php`)
+    - Registers a `camelcase` filter.
+    - Converts text like `Admin Description` into `AdminDescription`.
+
+  5. **JavaScript Behavior** (`js/fun_time.js`)
+    - Drupal behavior finds `<h1>` and rotates its text color randomly.
+    - Library is declared in `fun_time.libraries.yml` and attached by the controller.
+    - It is also conditionally attached globally for users with role `limited` in `fun_time.module`.
+
+  6. **Configuration Schema** (`fun_time.schema.yml`)
+    - Defines typed config for:
+      - `title`
+      - `admin_description`
+
+  ### Using the module
+
+  - Enable from Drupal admin: **Extend** (`/admin/modules`) and enable **Fun Time**.
+  - Configure values at `/admin/config/fun-time/settings`.
+  - Visit `/fun-time` to see the output.
